@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family: 'Poppins', sans-serif;
+background: linear-gradient(135deg,#ff758c,#ff7eb3);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+overflow:hidden;
+}
+
+/* Floating hearts */
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:20px;
+animation:float 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);}
+}
+
+.box{
+background:rgba(255,255,255,0.9);
+backdrop-filter: blur(10px);
+padding:20px;
+border-radius:20px;
+text-align:center;
+width:90%;
+max-width:350px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+font-family: 'Great Vibes', cursive;
+font-size:34px;
+color:#ff4d6d;
+}
+
+button{
+padding:10px 20px;
+background:#ff4d6d;
+color:white;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.hidden{
+display:none;
+}
+
+.confetti{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+0%{transform:translateY(0);}
+100%{transform:translateY(100vh);}
+}
+
+#typing{
+margin-top:15px;
+font-size:16px;
+line-height:1.8;
+font-family: 'Dancing Script', cursive;
+color:#333;
+white-space:pre-line;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Happy Birthday Ishvari...💓</h1>
+
+<div style="font-size:70px">🎂</div>
+
+<p>Enjoy your Amazing Day ✨</p>
+
+<button onclick="blow()">ckick here.</button>
+
+<div id="content" class="hidden">
+<p id="typing"></p>
+</div>
+
+</div>
+
+<script>
+
+function blow(){
+document.getElementById("content").style.display="block";
+confetti();
+type();
+}
+
+// Confetti
+function confetti(){
+for(let i=0;i<40;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.innerHTML="🎊";
+c.style.left=Math.random()*100+"vw";
+c.style.animationDuration=(Math.random()*2+2)+"s";
+document.body.appendChild(c);
+}
+}
+
+// Floating hearts
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(Math.random()*10+15)+"px";
+document.body.appendChild(h);
+
+setTimeout(()=>{h.remove();},6000);
+},500);
+
+// Message
+let text=`Happy Birthday 😊🎂
+
+We’ve known each other for quite a long time, and I’ve always enjoyed our conversations, even if it’s just through texts.
+
+I hope this year brings you lots of happiness and smiles—you truly deserve it.
+
+And maybe someday, if you’re comfortable, we could go out and talk in real life too 🙂
+
+Have an amazing day 💖`;
+
+let i=0;
+
+function type(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,90);
+}
+}
+
+</script>
+
+</body>
+</html>
